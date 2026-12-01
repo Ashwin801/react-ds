@@ -1,42 +1,179 @@
-.details{
-   display: flex;
-   flex-direction: column;
-   padding-left: 20px;
-   padding-right: 20px;
-   padding-top: 40px;
-   padding-bottom: 40px;
-   font-family: "Raleway", sans-ser if;
-   height: 350px;
-   background: rgba(0,0,0,0.8);
-   
-}
-.details h1{
-    color: white;
-    font-family: "Raleway", sans-ser if;
-}
-.details input{
-    background:rgb(54, 54, 54);
-    color: white;
-    padding: 16px 25px 16px 25px;
-    border: none;
-    margin-bottom: 10px;
-    width: 300px;
-}
-.details button{
-    background-color: red;
-    color: white;
-    border: none;
-    padding: 20px;
-    margin-top: 40px;
-    font-weight: bold;
-}
-.login-det{
-    width: 100vw;
-    height: 100vh;
-    display: flex;
+.login-det {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
   justify-content: center;
   align-items: center;
-    background: linear-gradient(to left, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),url("../assets/bg.jpg");
-    background-size: cover;
-    margin: 0;
+  padding: 80px 20px 32px;
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.5)),
+    url("../assets/bg.jpg") center / cover no-repeat;
+}
+
+.auth-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 36px;
+}
+
+.auth-brand {
+  color: #e50914;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.details {
+  width: 100%;
+  max-width: 410px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px 36px;
+  border-radius: 14px;
+  background: rgba(16, 16, 16, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.details h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+.auth-subtitle {
+  margin: -6px 0 4px;
+  color: #a3a3a3;
+  font-size: 0.92rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  color: #d2d2d2;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.details input {
+  width: 100%;
+  background: #2b2b2b;
+  color: #ffffff;
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.details input:focus {
+  border-color: #e50914;
+  background: #333333;
+}
+
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrap input {
+  padding-right: 64px;
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #b3b3b3;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.toggle-password-btn:hover {
+  color: #ffffff;
+}
+
+.auth-submit-btn {
+  background-color: #e50914;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  background-color: #f40612;
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  margin: 0;
+  color: #ff8585;
+  background: rgba(229, 9, 20, 0.15);
+  border: 1px solid rgba(229, 9, 20, 0.35);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.auth-success {
+  margin: 0;
+  color: #6ee790;
+  background: rgba(70, 211, 105, 0.14);
+  border: 1px solid rgba(70, 211, 105, 0.35);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.auth-switch {
+  margin: 4px 0 0;
+  color: #a3a3a3;
+  font-size: 0.9rem;
+}
+
+.auth-switch a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-topbar {
+    padding: 18px 20px;
+  }
+
+  .details {
+    padding: 32px 22px;
+  }
 }

@@ -1,0 +1,85 @@
+.playlist-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.clear-playlist-btn {
+  background-color: #242424;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-playlist-btn:hover {
+  background-color: #e50914;
+  border-color: #e50914;
+}
+
+.playlist-empty {
+  background-color: #1c1c1c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.playlist-empty h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.playlist-empty p {
+  margin: 0;
+  color: #a3a3a3;
+}
+
+.catalog-section {
+  margin-top: 44px;
+}
+
+.catalog-section h2 {
+  margin: 0 0 20px;
+  font-size: 1.35rem;
+}
+
+.playlist-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.playlist-btn {
+  width: 100%;
+  background-color: #222222;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.playlist-btn:hover {
+  background-color: #e50914;
+  border-color: #e50914;
+}
+
+.playlist-btn.saved {
+  background-color: rgba(70, 211, 105, 0.15);
+  border-color: #46d369;
+  color: #46d369;
+}
+
+.playlist-btn.remove:hover {
+  background-color: #b81d24;
+  border-color: #b81d24;
+}
