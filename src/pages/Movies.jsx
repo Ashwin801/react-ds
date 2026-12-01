@@ -1,73 +1,39 @@
-import { useEffect, useState } from "react";
-import api from "../api/axios";
-import MovieCard from "../components/MovieCard";
-import Navbar from "../components/Navbar";
-import SkeletonGrid from "../components/SkeletonGrid";
-import { filterByGenre, getGenreList } from "../utils/genres";
-import "./movies.css";
+import MainTitle from "../assets/onepiece-title.png";
+import Plus from "../assets/add-circle-line.svg";
+import Like from "../assets/thumb-up-line.svg";
+import './movies.css'
+import MovieCard from "../components/MovieCard"
 
 function Movies() {
-  const [movies, setMovies] = useState([]);
-  const [selectedGenre, setSelectedGenre] = useState("All");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  // Load all movies from the backend
-  useEffect(() => {
-    api
-      .get("/movies")
-      .then((res) => setMovies(Array.isArray(res.data) ? res.data : []))
-      .catch((err) => {
-        console.error("Failed to load movies:", err);
-        setError("Failed to load movies. Please try again.");
-      })
-      .finally(() => setLoading(false));
-  }, []);
-
-  const genres = getGenreList(movies);
-  const filteredMovies = filterByGenre(movies, selectedGenre);
-
   return (
-    <div className="page-shell">
-      <Navbar />
-
-      <div className="page-container">
-        <div className="page-header movies-header">
-          <div>
-            <h1>Movies</h1>
-            <p className="page-subtitle">Explore all movies and anime in the catalog</p>
-          </div>
-
-          <div className="movies-genres">
-            {genres.map((genre) => (
-              <button
-                key={genre}
-                type="button"
-                className={`genre-pill ${selectedGenre === genre ? "active" : ""}`}
-                onClick={() => setSelectedGenre(genre)}
-              >
-                {genre}
-              </button>
-            ))}
+    <div className="m-section">
+        <div className="m-hero">
+          <img src={MainTitle} alt="" />
+          <div className="m-hero-button">
+            <button className="ply">Play</button>
+            <div className="special">
+              <button><img src={Plus} alt="" /></button>
+              <button><img src={Like} alt="" /></button>
+            </div>
           </div>
         </div>
+        <div className="content">
+          <div className="side1">
+            <p>THis is a movie that made saiabhayankar to the best of the worl of the india of the country of the world in such a way that I was very much astonished that how a 22 year old boy can do something fantaboulous and absolute liek this !!!!!</p>
 
-        {loading && <SkeletonGrid count={8} />}
-        {!loading && error && <p className="error-message">{error}</p>}
-        {!loading && !error && filteredMovies.length === 0 && (
-          <p className="status-message">No movies found in this genre.</p>
-        )}
-
-        {!loading && !error && filteredMovies.length > 0 && (
-          <div className="movies-grid">
-            {filteredMovies.map((movie) => (
-              <MovieCard key={movie._id} movie={movie} />
-            ))}
           </div>
-        )}
-      </div>
+          <div className="side2">
+            <div className="cast">
+              <h1>Cast : </h1><p>Vijay Sethupathy , Lijomol , Alan Jose Santo and more</p>
+            </div>
+            <div className="genre">
+              <h1>Genre</h1><p>Drama Movie,Comedy , Tamil thriller</p>
+            </div>
+          </div>
+        </div>
+        <MovieCard/>
     </div>
-  );
+  )
 }
 
-export default Movies;
+export default Movies
